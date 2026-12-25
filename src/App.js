@@ -1,5 +1,6 @@
 import Nav from './components/Nav'
 import MovieCard from './components/MovieCard'
+import Controls from './components/Controls'
 import Footer from './components/Footer'
 import './style.css';
 
@@ -13,11 +14,14 @@ function App() {
   return (
     <>
       <Nav />
+      <main>
+        <Controls />
       <div className="movies-grid">
         {fakeMovies.map((movie) => (
           <MovieCard key={movie.imdbID} movie={movie} />
         ))}
       </div>
+      </main>
       <Footer />
     </>
   );
