@@ -1,5 +1,6 @@
-import Nav from './pages/Nav'
-import MovieCard from './pages/MovieCard'
+import Nav from './components/Nav'
+import MovieCard from './components/MovieCard'
+import Footer from './components/Footer'
 import './style.css';
 
 
@@ -17,6 +18,7 @@ function App() {
           <MovieCard key={movie.imdbID} movie={movie} />
         ))}
       </div>
+      <Footer />
     </>
   );
 }
