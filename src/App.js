@@ -1,12 +1,23 @@
 import Nav from './pages/Nav'
+import MovieCard from './pages/MovieCard'
 import './style.css';
-// https://www.omdbapi.com/?apikey=d42d320e&s=marvel
+
+
+const fakeMovies = [
+  { imdbID: '1', Title: 'The Avengers', Year: '2012', Poster: 'https://placehold.co/300x450' },
+  { imdbID: '2', Title: 'Iron Man', Year: '2008', Poster: 'https://placehold.co/300x450' },
+]
 
 function App() {
   return (
-   <div>
-    <Nav />
-   </div>
+    <>
+      <Nav />
+      <div className="movies-grid">
+        {fakeMovies.map((movie) => (
+          <MovieCard key={movie.imdbID} movie={movie} />
+        ))}
+      </div>
+    </>
   );
 }
 
