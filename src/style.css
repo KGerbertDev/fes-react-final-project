@@ -181,6 +181,8 @@ main {
 .movie-card {
   width: 100%;
   margin: 0 auto;
+    text-decoration: none;
+  color: inherit;
 }
 
 .movie-card__img {
@@ -266,6 +268,37 @@ main {
   width: 40%;
 }
 
+.movie-details__back {
+  font-weight: bold;
+  font-size: 24px;
+  text-decoration: none;
+}
+
+.movie-details {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.movie-details__row {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  margin-top: 40px;
+}
+
+.movie-details__img {
+  width: 300px;
+  max-width: 100%;
+  border-radius: 12px;
+}
+
+.movie-details__info {
+  flex: 1;
+} 
+
+
+
 @keyframes shimmer {
   0% {
     background-position: -200% 0;
@@ -304,5 +337,13 @@ footer {
   }
   .search-form__input {
     width: 320px;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .movie-details__row {
+    flex-direction: column;
+    align-items: center;
   }
 }
