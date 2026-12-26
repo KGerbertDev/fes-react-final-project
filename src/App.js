@@ -21,6 +21,7 @@ function App() {
       `https://www.omdbapi.com/?apikey=${process.env.REACT_APP_OMDB_KEY}&s=${search}`
     )
     const data = await response.json()
+    await new Promise((resolve) => setTimeout(resolve, 1500))
     setMovies(data.Search || [])
     setLoading(false)
   }
