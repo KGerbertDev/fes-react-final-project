@@ -343,7 +343,21 @@ footer {
 
 @media (max-width: 768px) {
   .movie-details__row {
+    margin-top: 8px;
     flex-direction: column;
     align-items: center;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+    .movie-details__row {
+    margin-top: 8px;
+    flex-direction: column;
+    align-items: center;
+    
+  }
+  .movies-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
