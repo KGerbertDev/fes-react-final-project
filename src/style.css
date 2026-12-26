@@ -17,10 +17,10 @@ body {
   background-position: center;
 }
 
-/* this property will allow us to control the angle of the gradient of the navbar */
+
 @property --nav-angle {
-  syntax: "<angle>"; /* declares that valid values for this prop must be a css angle (e.g 135deg, 2rad)*/
-  inherits: false; /* decendants don't inherit this value. */
+  syntax: "<angle>"; 
+  inherits: false; 
   initial-value: 135deg;
 }
 
@@ -28,7 +28,6 @@ body {
 nav {
   background-image: linear-gradient(
     var(--nav-angle),
-    /* 135deg, */ /* use 135deg instead of the var(--nav-angle) if you don't plan on navShimmer anim */
     rgba(0, 0, 0, 0.8),
     rgba(78, 78, 78, 0.7)
   );
@@ -43,9 +42,6 @@ nav {
   border-radius: 0 0 20% 20%;
   transition: --nav-angle 300ms ease, all 1s ease;
 }
-
-/* Shimmer sweep on nav while the search input is hovered */
-/* this is needed to add the nav animation below */
 
 nav:has(.search-form__input:hover) {
   --nav-angle: 184deg;
@@ -75,7 +71,6 @@ nav:has(.search-form__input:hover) {
   }
 }
 
-/* this is needed to add the nav animation above */
 
 .logo {
   grid-column: 1;
@@ -156,7 +151,6 @@ nav:has(.search-form__input:hover) {
 main {
   padding: 20px;
   min-height: 96vh;
-  /* min-height at 100vh so higher zooms will not make site look bad */
 }
 
 .controls {
@@ -196,6 +190,15 @@ main {
   border-radius: 12px;
   transition: all 300ms ease;
 }
+.movie-card__no-image {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e0e0e0;
+  color: #555;
+}
 
 .movie-card__img:hover {
   box-shadow: 1px 8px 24px rgba(0, 0, 0, 0.5);
@@ -211,7 +214,7 @@ main {
   color: #666;
 }
 
-/* Placeholder for broken images */
+
 .movie-card__poster-placeholder {
   width: 100%;
   aspect-ratio: 2 / 3;
@@ -234,7 +237,7 @@ main {
   box-shadow: 1px 8px 24px rgb(0, 0, 0, 0.5);
 }
 
-/* Skeleton Loading */
+
 .movie-card--skeleton {
   background: #e0e0e0;
   width: 100%;
@@ -259,7 +262,7 @@ main {
 
 .movie-card__year--skeleton {
   height: 16px;
-  background: #e0e0e0;
+  background: #c4c4c4;
   width: 40%;
 }
 

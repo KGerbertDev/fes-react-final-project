@@ -10,14 +10,17 @@ function App() {
   const [movies, setMovies] = useState([])
   const [showing, setShowing] = useState('')
   const [sort, setSort] = useState('default')
+  const [loading, setLoading] = useState(true)
 
   async function fetchMovies(search) {
+    setLoading(true)
     setShowing(search)
     const response = await fetch(
       `https://www.omdbapi.com/?apikey=${process.env.REACT_APP_OMDB_KEY}&s=${search}`
     )
     const data = await response.json()
     setMovies(data.Search || [])
+    setLoading(false)
   }
 
   useEffect(() => {
@@ -43,11 +46,20 @@ if (sort === 'oldest') {
       <Nav onSearch={fetchMovies} />
       <main>
         <Controls showing={showing} sort={sort} onSort={setSort} />
-        <div className="movies-grid">
-          {sortedMovies.map((movie) => (
-            <MovieCard key={movie.imdbID} movie={movie} />
-          ))}
-        </div>
+       
+       <div className="movies-grid">
+  {loading
+  ? new Array(10).fill(0).map((_, index) => (
+      <div className="movie-card movie-card--skeleton" key={index}>
+        <div className="movie-card__img--skeleton"></div>
+        <div className="movie-card__title--skeleton"></div>
+        <div className="movie-card__year--skeleton"></div>
+      </div>
+    ))
+  : sortedMovies.map((movie) => (
+      <MovieCard key={movie.imdbID} movie={movie} />
+    ))}
+</div>
       </main>
       <Footer />
     </>
